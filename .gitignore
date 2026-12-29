@@ -11,3 +11,5 @@ frontend/node_modules/
 frontend/dist/
 *.db
 mini_hyperbots_synthetic_gst_invoice_pack.zip
+runs/
+harbor_tasks/

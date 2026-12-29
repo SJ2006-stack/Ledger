@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system OCR
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run Ledger unit tests
+        run: PYTHONPATH=backend python -m pytest -q -m "not live" backend/tests
+      - name: Run RL environment tests
+        run: PYTHONPATH=. python -m pytest -q rl_tests
